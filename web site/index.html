@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="BATTLE — a cinematic gaming universe. Discover the next game to play.">
+  <title>BATTLE — Enter the arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="neon.css">
+  <script src="assets/neon/neon-scene.js" defer></script>
+  <script src="neon-viewer.js" defer></script>
+  <script src="neon-gallery.js" defer></script>
+  <script src="games-50.js" defer></script>
+  <script src="backend-config.js" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">    <div class="intro-splash" role="status" aria-label="BATTLE gaming arcade">
+      <div class="intro-center">
+        <div class="intro-mark" aria-hidden="true"><span>B</span><span>A</span><span>T</span><span>T</span><span>L</span><span>E</span></div>
+        <p class="intro-tag">GAMING ARCADE</p>
+        <i class="intro-rule" aria-hidden="true"></i>
+      </div>
+    </div>
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="BATTLE home">BATTLE<span>®</span></a>
+      <nav class="main-nav" dir="rtl" aria-label="التنقل الرئيسي">
+        <a class="nav-link is-active" href="#home" data-scene-link="0"><span>الرئيسية</span><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
+        <a class="nav-link" href="#games" data-scene-link="1" data-game-view="all"><span>الألعاب</span><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></a>
+        <a class="nav-link" href="#discover" data-scene-link="2"><span>المميزة</span><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></a>
+        <a class="nav-link" href="#games" data-scene-link="1" data-game-view="favorites"><span>المفضلة</span><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6z"/></svg></a>
+        <a class="nav-link" href="#about" data-scene-link="3"><span>عن الموقع</span><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M12 10.5v5m0-8h.01"/></svg></a>
+      </nav>
+      <div class="top-actions"><button class="menu-toggle" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false"><span>تنقل</span><i></i><i></i><i></i></button><button class="signin-trigger" type="button" data-signin-open>تسجيل الدخول</button></div>
+    </header>
+
+    <main id="stage" class="stage" tabindex="-1">
+      <div class="stage-image" aria-hidden="true"></div>
+      <div class="stage-wash" aria-hidden="true"></div>
+      <div class="depth-grid" aria-hidden="true"></div>
+      <div class="ambient ambient-blue" aria-hidden="true"></div>
+      <div class="ambient ambient-amber" aria-hidden="true"></div>
+      <div class="scene-number"><span id="scene-number">01</span><i></i><span>04</span></div>
+
+      <section class="scene scene-home is-current is-writing" id="home" data-scene="0" aria-labelledby="home-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> BATTLE / NEON ARCADE</p>
+          <h1 id="home-title">ENTER THE<br><em>NEON</em> GRID<span class="period">.</span></h1>
+          <p class="hero-description">Explore a futuristic gaming universe. Discover neon cities, legendary worlds and your next adventure.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#games">Explore games <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#about"><span class="play-icon" aria-hidden="true">↗</span> About BATTLE</a>
+          </div>
+          <div class="hero-meta"><span>200+ WORLDS TO EXPLORE</span><b></b><span>MADE FOR PLAYERS</span></div>
+        </div>
+<div class="neon-stage" aria-label="Interactive Blender neon portal">
+          <div class="neon-halo" aria-hidden="true"></div>
+          <canvas id="neon-view" tabindex="0" aria-label="Drag or use arrow keys to rotate the neon portal"></canvas>
+          <p id="neon-fallback" hidden>3D preview unavailable</p>
+          <div class="neon-caption"><span>NEON PORTAL / 3D</span><button id="neon-reset" type="button">Reset ↻</button></div>
+        </div>
+        <div class="hero-coordinate"><span>SECTOR 04</span><span>40°42'51.1"N</span></div>
+        <div class="scroll-cue"><span>SCROLL TO EXPLORE</span><i></i></div>
+      </section>
+
+      <section class="scene scene-games" id="games" data-scene="1" aria-labelledby="games-title" aria-hidden="true">
+        <div class="section-kicker">02 / PLAYER SELECT</div>
+        <div class="games-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> PICK YOUR NEXT WORLD</p><h2 id="games-title">CHOOSE YOUR<br><em>PLAYGROUND.</em></h2></div><div class="games-heading-tools"><p class="games-note">200 iconic worlds.<br>Scroll through and choose your next game.</p></div></div>
+        <div class="game-grid" id="game-grid" aria-label="200 popular games" tabindex="0"></div>
+        <div class="games-foot"><span>SELECT BUY GAME TO ORDER ON TELEGRAM OR WHATSAPP</span><span>200 TITLES</span><span>PRICES IN EGP · ORIGINAL PRICE + $2</span><span>EXCHANGE RATE SNAPSHOT · 28 DEC 2026</span></div>
+      </section>
+
+      <section class="scene scene-discover" id="discover" data-scene="2" aria-labelledby="discover-title" aria-hidden="true">
+        <div class="section-kicker">03 / THE EXPERIENCE</div>
+        <div class="discover-layout">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-mark"></span> MORE THAN A LIBRARY</p>
+            <h2 id="discover-title">NEON WORLDS.<br><em>REAL DEPTH.</em></h2>
+            <p class="scene-description">Jump from tactical battlefields to impossible new worlds. Your next favorite is only a few clicks away.</p>
+            <a class="button button-primary" href="#games">Find your game <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="feature-artwork" aria-label="Cyberpunk city artwork"><img src="assets/neon/cyberpunk-night.jpg" alt="Neon cyberpunk city at night"></figure>
+          <div class="feature-stack" aria-label="BATTLE features">
+            <article class="feature-card"><span class="feature-index">01</span><div><h3>Curated worlds</h3><p>Handpicked games worth getting lost in.</p></div><span class="feature-arrow">↗</span></article>
+            <article class="feature-card"><span class="feature-index">02</span><div><h3>Made for players</h3><p>Every genre. Every kind of player.</p></div><span class="feature-arrow">↗</span></article>
+            <article class="feature-card"><span class="feature-index">03</span><div><h3>Always in motion</h3><p>Fresh drops and stories to discover.</p></div><span class="feature-arrow">↗</span></article>
+            <article class="feature-card"><span class="feature-index">04</span><div><h3>Pick your platform</h3><p>Browse recognizable favorites across PC, console, and more.</p></div><span class="feature-arrow">↗</span></article>
+            <article class="feature-card"><span class="feature-index">05</span><div><h3>Know before you buy</h3><p>Open a game to see its genre, short description, and studio.</p></div><span class="feature-arrow">↗</span></article>
+            <article class="feature-card"><span class="feature-index">06</span><div><h3>Order your way</h3><p>Send a game request directly through WhatsApp or Telegram.</p></div><span class="feature-arrow">↗</span></article>
+          </div>
+        </div>
+        <div class="neon-gallery">
+          <div class="neon-gallery-heading"><span>NEON ARCHIVE / 4K</span><h3>FUTURE WORLDS</h3></div>
+          <div class="neon-gallery-grid">
+            <button type="button" data-neon-image="0"><img loading="lazy" src="assets/neon/neon-city.jpg" alt="Neon metropolis skyline"><span>01 / Neon Metropolis ↗</span></button>
+            <button type="button" data-neon-image="1"><img loading="lazy" src="assets/neon/cyberpunk-night.jpg" alt="Cyberpunk night city"><span>02 / Cyberpunk Night ↗</span></button>
+            <button type="button" data-neon-image="2"><img loading="lazy" src="assets/neon/orbital-world.jpeg" alt="Futuristic orbital world"><span>03 / Orbital Frontier ↗</span></button>
+          </div>
+        </div>
+        <div class="discover-mark" aria-hidden="true">GO<br>BEYOND<span>↗</span></div>
+      </section>
+
+
+
+      <section class="scene scene-about" id="about" data-scene="3" aria-labelledby="about-title" aria-hidden="true">
+        <div class="section-kicker">04 / THE BATTLE SIGNAL</div>
+        <div class="about-content"><p class="eyebrow"><span class="eyebrow-mark"></span> YOUR NEXT GAME STARTS HERE</p><h2 id="about-title">PLAY MORE.<br><em>FIND YOUR WORLD.</em></h2><p class="scene-description">BATTLE is a futuristic gaming hub with neon environments, a Blender crafted 3D portal and a library of games for players to explore. Browse a growing collection of 200 recognizable games, save favorites, and check the details before you make a request.</p><div class="about-points"><article><b>200</b><span>GAMES TO EXPLORE</span></article><article><b>7</b><span>GENRES TO DISCOVER</span></article><article><b>2</b><span>WAYS TO GET IN TOUCH</span></article></div><a class="button button-primary" href="#games">Explore the games <span aria-hidden="true">↗</span></a></div>
+        <figure class="about-artwork" aria-label="Orbital world artwork"><img src="assets/neon/orbital-world.jpeg" alt="Futuristic spacecraft above an alien landscape"></figure>
+      </section>
+
+      <div class="scene-controls" aria-label="Choose a scene">
+        <button class="scene-dot is-active" type="button" data-scene-button="0" aria-label="Show home" aria-current="step"><span>01</span></button>
+        <button class="scene-dot" type="button" data-scene-button="1" aria-label="Show games"><span>02</span></button>
+        <button class="scene-dot" type="button" data-scene-button="2" aria-label="Show discover"><span>03</span></button>
+        <button class="scene-dot" type="button" data-scene-button="3" aria-label="Show about"><span>04</span></button>
+        <div class="control-line" aria-hidden="true"></div>
+      </div>
+      <div class="stage-footer"><span>BATTLE® — THE PLAYER'S ARCADE</span><span>SCROLL TO EXPLORE</span></div>
+    </main>
+    <div class="social-dock" aria-label="Contact BATTLE"><a class="social-link telegram-link" href="https://t.me/efb_Almatroosh" target="_blank" rel="noopener noreferrer" aria-label="Contact on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.4 18.2 20c-.25 1.17-.92 1.46-1.86.91l-5.14-3.79-2.48 2.39c-.27.27-.49.49-1 .49l.36-5.22 9.5-8.59c.41-.36-.09-.56-.63-.2L5.2 13.4.15 11.82c-1.1-.34-1.12-1.1.23-1.63L20.1 2.56c.92-.34 1.72.22 1.4.84Z"/></svg><span>Telegram</span></a><a class="social-link whatsapp-link" href="https://wa.me/201285117035" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.5 0 .13 5.36.13 11.96c0 2.11.55 4.17 1.6 5.99L.03 24l6.2-1.63a11.97 11.97 0 0 0 5.87 1.5h.01c6.6 0 11.96-5.36 11.97-11.96a11.9 11.9 0 0 0-3.56-8.43ZM12.11 21.84a9.93 9.93 0 0 1-5.06-1.39l-.36-.21-3.68.97.98-3.59-.23-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.48 4.47-9.94 9.96-9.94a9.88 9.88 0 0 1 7.04 2.92 9.88 9.88 0 0 1 2.91 7.05c0 5.48-4.47 9.95-9.96 9.95Zm5.46-7.45c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.07-.8.37-.28.3-1.05 1.03-1.05 2.51s1.08 2.91 1.23 3.11c.15.2 2.12 3.23 5.14 4.53.72.31 1.28.5 1.72.64.73.23 1.4.2 1.93.12.59-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg><span>WhatsApp</span></a></div>
+    <dialog class="neon-lightbox" aria-labelledby="neon-lightbox-title">
+      <button class="neon-close" type="button" aria-label="Close image">×</button>
+      <img id="neon-lightbox-image" alt="">
+      <div class="neon-lightbox-bar"><h2 id="neon-lightbox-title"></h2><div><button id="neon-prev" type="button" aria-label="Previous image">←</button><button id="neon-next" type="button" aria-label="Next image">→</button></div></div>
+    </dialog>
+    <dialog class="signin-dialog" aria-labelledby="signin-title">
+      <button class="signin-close" type="button" aria-label="Close sign in">×</button><div class="signin-brand">BATTLE</div>
+      <p class="signin-kicker">PLAYER ACCESS / 01</p><h2 id="signin-title">Welcome back.</h2><p class="signin-lead">Choose how you’d like to sign in.</p>
+      <div class="signin-options"><button type="button" data-provider="Google"><b class="google-mark">G</b><span>Continue with Google</span><i>↗</i></button><button type="button" data-provider="Microsoft"><b class="microsoft-mark"><i></i><i></i><i></i><i></i></b><span>Continue with Microsoft</span><i>↗</i></button><button type="button" data-provider="email"><b class="email-mark">@</b><span>Continue with email</span><i>↗</i></button></div>
+      <p class="signin-status" role="status">Sign-in is a preview here. Provider setup is needed to activate accounts.</p>
+    </dialog>
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title">
+      <button class="signin-close order-close" type="button" aria-label="Close game details">×</button><p class="order-kicker">GAME DETAILS / READY TO ORDER</p>
+      <div class="order-detail-layout"><img id="order-cover" alt=""><div><h2 id="order-title"></h2><p id="order-genre" class="order-genre"></p><p id="order-description" class="order-description"></p><p class="order-price" id="order-price"></p><p class="order-price-note" id="order-price-note"></p><div class="order-meta"><span id="order-developer"></span><span id="order-release"></span></div></div></div>
+      <p class="order-prompt">Choose where to send your order request:</p>
+      <div class="order-channels"><a id="order-telegram" class="order-channel order-telegram" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.4 18.2 20c-.25 1.17-.92 1.46-1.86.91l-5.14-3.79-2.48 2.39c-.27.27-.49.49-1 .49l.36-5.22 9.5-8.59c.41-.36-.09-.56-.63-.2L5.2 13.4.15 11.82c-1.1-.34-1.12-1.1.23-1.63L20.1 2.56c.92-.34 1.72.22 1.4.84Z"/></svg>Order on Telegram ↗</a><a id="order-whatsapp" class="order-channel order-whatsapp" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.5 0 .13 5.36.13 11.96c0 2.11.55 4.17 1.6 5.99L.03 24l6.2-1.63a11.97 11.97 0 0 0 5.87 1.5h.01c6.6 0 11.96-5.36 11.97-11.96a11.9 11.9 0 0 0-3.56-8.43ZM12.11 21.84a9.93 9.93 0 0 1-5.06-1.39l-.36-.21-3.68.97.98-3.59-.23-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.48 4.47-9.94 9.96-9.94a9.88 9.88 0 0 1 7.04 2.92 9.88 9.88 0 0 1 2.91 7.05c0 5.48-4.47 9.95-9.96 9.95Zm5.46-7.45c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.07-.8.37-.28.3-1.05 1.03-1.05 2.51s1.08 2.91 1.23 3.11c.15.2 2.12 3.23 5.14 4.53.72.31 1.28.5 1.72.64.73.23 1.4.2 1.93.12.59-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg>Order on WhatsApp ↗</a></div>
+    </dialog>
+  </div>
+</body>
+</html>
+
