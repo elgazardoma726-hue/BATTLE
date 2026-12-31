@@ -1,0 +1,156 @@
+:root{
+  --ink:#06091b;--panel:#0c1230;--line:rgba(100,220,255,.22);
+  --white:#f3f5ff;--muted:#a6b7d1;--amber:#4ce7ff;--blue:#a674ff;
+}
+.topbar{background:linear-gradient(180deg,#070a1bea,#0a1024d9);border-color:#5ce2ff27}
+.wordmark{text-shadow:0 0 20px #35dcff55;letter-spacing:.13em}
+.nav-link.is-active:after{box-shadow:0 0 14px #4ce7ff}
+.stage{background:#06091b}
+.stage-image{
+  inset:0 0 auto;height:100svh;min-height:620px;
+  background-image:url("assets/neon/neon-city.jpg")!important;
+  background-size:cover;background-position:center;
+  filter:saturate(1.12) brightness(.9) contrast(1.06);
+}
+.stage-wash{
+  inset:0 0 auto;height:100svh;min-height:620px;
+  background:linear-gradient(90deg,#06091bf5 0%,#080c23e8 26%,#090d2690 48%,#080c2420 78%),
+    linear-gradient(0deg,#06091b 0%,#06091b30 23%,transparent 67%,#06091b45 100%);
+}
+.depth-grid{inset:0 0 auto;height:100svh;min-height:620px;opacity:.13}
+.ambient-amber{background:#a32aff35}
+.scene-home{position:relative;isolation:isolate;padding-top:clamp(165px,22vh,240px)}
+.hero-copy{position:relative;z-index:5;width:min(590px,47vw)}
+.hero-copy h1{font-size:clamp(70px,8.1vw,144px);line-height:.86;letter-spacing:-.055em;
+  text-shadow:0 0 32px #3fcfff3b,2px 3px 0 #5268a0,4px 6px 0 #19284c}
+.hero-copy h1 em{color:#7feeff!important;text-shadow:0 0 28px #3edcff8a,2px 3px 0 #307b9a!important}
+.hero-description{color:#d2dded;max-width:440px}
+.eyebrow-mark{background:#4ce7ff!important;box-shadow:0 0 16px #4ce7ff!important}
+.button-primary{background:linear-gradient(120deg,#7af2ff,#53b5ff);color:#071124;box-shadow:0 0 26px #36caff35}
+.button-primary:hover{box-shadow:0 0 35px #36caff75}
+.button-quiet{border-color:#b3a3ff70;background:#1b194c80}
+.hero-coordinate{display:none}
+.hero-meta{color:#c1c8e6}
+.neon-stage{
+  position:absolute;z-index:3;right:3%;top:51%;transform:translateY(-50%);
+  width:min(48vw,850px);height:min(75vh,760px);min-height:390px;
+  pointer-events:none;isolation:isolate;
+}
+.neon-halo{position:absolute;inset:11% 9%;z-index:-1;border-radius:50%;
+  background:radial-gradient(ellipse,#37dfff25 0%,#9c4dff20 42%,transparent 70%);
+  filter:blur(20px);animation:neon-breathe 5s ease-in-out infinite}
+#neon-view{display:block;width:100%;height:100%;cursor:grab;pointer-events:auto;touch-action:pan-y;
+  filter:drop-shadow(0 0 12px #31caff48) drop-shadow(0 12px 26px #812cff44)}
+#neon-view:active{cursor:grabbing;touch-action:none}
+#neon-view:focus-visible,.neon-caption button:focus-visible,.neon-gallery button:focus-visible{outline:2px solid #75edff;outline-offset:3px}
+.neon-caption{position:absolute;left:15%;right:15%;bottom:2%;display:flex;align-items:center;justify-content:space-between;
+  color:#c1e4f7;font:700 10px/1 var(--body);letter-spacing:.15em;pointer-events:none}
+.neon-caption span{padding:9px 12px;background:#080f28b8;border:1px solid #59dfff45;border-radius:3px}
+.neon-caption button,.neon-lightbox button{pointer-events:auto;cursor:pointer;color:#e8faff;background:#111632c9;border:1px solid #6cddff60;border-radius:5px;padding:8px 12px}
+#neon-fallback{position:absolute;top:45%;left:20%;right:20%;text-align:center;color:#d5e9ff;background:#10152bcb;padding:12px}
+.scene-home.is-writing .hero-actions{animation-delay:1.25s}
+.scene-home.is-writing .hero-meta{animation-delay:1.45s}
+.scene-games,.scene-discover,.scene-about{
+  background:radial-gradient(ellipse at 90% 0%,#17234a 0%,#0b1029 35%,#06091b 75%);
+}
+.game-card{border-color:#5ae1ff2d!important}
+.game-card:hover{border-color:#5ae1ff!important;box-shadow:0 0 24px #25cfff30}
+.feature-artwork{width:100%;height:auto;aspect-ratio:16/10}
+.feature-artwork img,.about-artwork img{object-fit:cover;border-radius:9px}
+.feature-artwork::before,.about-artwork::before{background:radial-gradient(ellipse,#32dfff55,#a03cff22 52%,transparent 72%)}
+.feature-card:hover{border-color:#4ce7ff66}
+.neon-gallery{margin-top:clamp(30px,5vw,80px);position:relative;z-index:2}
+.neon-gallery-heading span{color:#66e8ff;font:700 11px var(--body);letter-spacing:.2em}
+.neon-gallery-heading h3{font:800 clamp(28px,3.8vw,58px)/1 var(--display);margin:8px 0 22px;letter-spacing:.02em}
+.neon-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1000px}
+.neon-gallery-grid button{position:relative;aspect-ratio:16/9;overflow:hidden;padding:0;cursor:pointer;text-align:left;
+  background:#111735;border:1px solid #65dcff50;border-radius:10px;transition:transform .3s,box-shadow .3s}
+.neon-gallery-grid button:hover{transform:translateZ(18px) rotateX(2deg);box-shadow:0 10px 32px #1bb9ff38}
+.neon-gallery-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.neon-gallery-grid button:hover img{transform:scale(1.045)}
+.neon-gallery-grid button span{position:absolute;inset:auto 0 0;padding:22px 12px 10px;color:white;background:linear-gradient(transparent,#080c25e8);font:700 12px var(--body)}
+.neon-lightbox{width:min(1200px,94vw);max-width:94vw;max-height:92vh;padding:0;border:1px solid #68ddff66;border-radius:14px;color:#f4f7ff;background:#0a1028;overflow:auto}
+.neon-lightbox::backdrop{background:#030615df;backdrop-filter:blur(8px)}
+.neon-lightbox img{display:block;width:100%;max-height:72vh;object-fit:contain;background:#06091b}
+.neon-lightbox .neon-close{position:absolute;right:12px;top:12px;border-radius:50%;font-size:24px;line-height:1}
+.neon-lightbox-bar{padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.neon-lightbox-bar h2{font:700 24px var(--display);margin:0}
+.neon-lightbox-bar button{margin-left:6px}
+@keyframes neon-breathe{0%,100%{opacity:.75;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
+@media(max-width:1000px){
+  .hero-copy{width:49vw}
+  .neon-stage{right:0;width:49vw;min-height:320px}
+  .hero-copy h1{font-size:clamp(60px,8.2vw,100px)}
+}
+@media(max-width:700px){
+  .scene-home{min-height:max(730px,100svh);padding:105px 24px 330px}
+  .hero-copy{width:100%;max-width:460px}
+  .hero-copy h1{font-size:clamp(55px,13vw,85px)}
+  .neon-stage{top:auto;bottom:34px;right:5%;width:90%;height:310px;min-height:0;transform:none}
+  .stage-image,.stage-wash,.depth-grid{min-height:730px}
+  .stage-wash{background:linear-gradient(180deg,#06091be8,#080c23b0 40%,#080c2330 75%,#06091b 100%)}
+  .neon-caption{bottom:0;left:10%;right:10%}
+  .neon-gallery-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .neon-halo{animation:none}
+  .neon-gallery-grid button,.neon-gallery-grid img{transition:none}
+}
+
+/* Game purchase buttons */
+.buy-link {
+  background: linear-gradient(180deg, #52e6ff, #209ce9 55%, #0870cb) !important;
+  color: #041426 !important;
+  border: 1px solid #73eaff !important;
+  box-shadow: 0 4px 0 #07549c, 0 0 18px #24bfff38 !important;
+}
+.buy-link:hover, .buy-link:focus-visible {
+  background: linear-gradient(180deg, #99f3ff, #39baff) !important;
+  box-shadow: 0 4px 0 #07549c, 0 0 23px #24bfff75 !important;
+}
+.buy-link:active { transform: translateY(2px); }
+/* 4K landing artwork */
+.stage-image {
+  background-image: url("assets/neon/hero-neon-4k.jpeg") !important;
+  background-size: cover;
+  background-position: center center;
+  filter: none;
+}
+.stage-wash {
+  background: linear-gradient(90deg, rgba(4,10,27,.88), rgba(4,10,27,.66) 27%, rgba(4,10,27,.15) 52%, transparent 75%),
+    linear-gradient(0deg, rgba(4,10,27,.35), transparent 35%);
+}
+.scene-home .neon-stage { display: none; }
+@media (max-width: 700px) {
+  .stage-image { background-position: 55% center; }
+  .stage-wash { background: linear-gradient(90deg, #040a1bd9, #040a1b55); }
+}
+/* Keep the full landing artwork visible below the navigation */
+.stage-image {
+  inset: 82px 0 auto;
+  height: calc(100svh - 82px);
+  min-height: 0;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #06091b;
+  transform: none !important;
+  transition: none;
+  will-change: auto;
+}
+.stage-wash {
+  inset: 82px 0 auto;
+  height: calc(100svh - 82px);
+  min-height: 0;
+}
+@media (max-width: 700px) {
+  .stage-image, .stage-wash {
+    top: 68px;
+    height: calc(100svh - 68px);
+  }
+}
+/* Full-bleed hero artwork */
+.stage-image {
+  background-size: cover !important;
+  background-position: center 30% !important;
+}
